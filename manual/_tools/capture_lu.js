@@ -14,7 +14,7 @@ const EX={
  B:{pn:'익산시 ○○면 제조업소 신축공사',au:'김만민',sido:'전북',sgg:'익산시',tab:'manage',key:'계획관리',sqm:1000},
  C:{pn:'전주시 ○○동 업무시설 신축공사',au:'김만민',sido:'전북',sgg:'전주시',tab:'urban',maj:'상업',key:'일반상업',sqm:800},
 };
-const FREEZE=`(()=>{const T=new Date(2026,10,29,10,0,0).getTime();const D=Date;class F extends D{constructor(...a){if(a.length)super(...a);else super(T);}static now(){return T;}}window.Date=F;window.alert=()=>{};window.confirm=()=>true;try{localStorage.clear();localStorage.setItem('pwa-dismissed','1');}catch(e){}})()`;
+const FREEZE=`(()=>{const T=new Date(2027,0,1,10,0,0).getTime();const D=Date;class F extends D{constructor(...a){if(a.length)super(...a);else super(T);}static now(){return T;}}window.Date=F;window.alert=()=>{};window.confirm=()=>true;try{localStorage.clear();localStorage.setItem('pwa-dismissed','1');}catch(e){}})()`;
 const HIDE='#toast,.toast,#pwa-banner,#ios-guide-modal,#pwa-install-bar{display:none!important}.result-panel{position:static!important;max-height:none!important;overflow:visible!important}#rcard,#cmp-banner{animation:none!important}header.app-header.mm-hdr{position:static!important}';   /* v6.1.5 MM-HEADER 머리 고정 — 캡처 때만 풀어 그림 위쪽이 가리지 않게 */
 const HELP=`window.__vis=e=>e&&e.getClientRects().length>0;
 window.__find=sel=>{if(sel.startsWith('nth:')){const [q,i]=sel.slice(4).split('|');return [...document.querySelectorAll(q)].filter(__vis)[+i]||null;}
@@ -48,7 +48,7 @@ const SHOTS=[
  {id:'s10_jeonju',pre:"__run('C')",wait:800,clip:'#cmp-banner',union:'#area-calc',m:[['nth:.cb-col|0','시행령 80 % · 1,300 %'],['nth:.cb-col|1','전주시 조례 70 % · 900 %'],['#area-calc','대지 800㎡ 기준']]},
  {id:'s11_table',pre:"__run('A');document.getElementById('tbl-wrap').classList.add('open');document.getElementById('tbl-ico').classList.add('open')",wait:800,clip:'.tbl-card',crop:1500,m:[['.tbl-toggle','일람표 펼치기'],['#tbl-region-label','적용 조례 표시'],['nth:#tbl-body tr|1','법령 · 조례 나란히']]},
  {id:'s12_modal',pre:"document.getElementById('tbl-wrap').classList.remove('open');openLaw()",wait:700,fixed:true,clip:'#law-ov .modal-box',m:[]},
- {id:'s23_modal_memo',pre:"openLaw();(()=>{const bx=document.querySelector('#law-ov .modal-box');const t=bx.querySelector('.mm-law-memo');bx.scrollTop+=t.getBoundingClientRect().top-bx.getBoundingClientRect().top-260;})()",wait:600,fixed:true,clip:'#law-ov .modal-box',m:[['#law-ov .mm-law-memo','📝 개정 메모 (2026-11-29 확인)']]},
+ {id:'s23_modal_memo',pre:"openLaw();(()=>{const bx=document.querySelector('#law-ov .modal-box');const t=bx.querySelector('.mm-law-memo');bx.scrollTop+=t.getBoundingClientRect().top-bx.getBoundingClientRect().top-260;})()",wait:600,fixed:true,clip:'#law-ov .modal-box',m:[['#law-ov .mm-law-memo','📝 개정 메모 (2027-01-01 확인)']]},
  {id:'s13_modal_law',pre:"(()=>{const bx=document.querySelector('#law-ov .modal-box');const t=[...bx.querySelectorAll('.msec-title')].find(x=>x.textContent.includes('근거'));bx.scrollTop+=t.getBoundingClientRect().top-bx.getBoundingClientRect().top-70;})()",wait:500,fixed:true,clip:'#law-ov .modal-box',post:"closeLaw()",m:[]},
  {id:'s14_a4',pre:"__run('A');goTab('print');scrollTo(0,0)",wait:1500,clip:'viewport',m:[['.mm-btn-print','인쇄 / PDF'],['.mm-btn-jpg','JPG 저장'],['#a4Page','A4 계산서']]},
  {id:'s15_a4page',clip:'#a4Page',crop:2600,m:[['.a4-head2','공사명 · 작성일 · 작성자'],['nth:#a4Page .a4-sub|0','1. 검토 조건'],['nth:#a4Page .a4-sub|1','2. 법령 vs 조례'],['nth:#a4Page .a4-sub|2','3. 대지면적 기준 산정'],['nth:#a4Page .a4-sub|3','4. 용도지역별 법정 상한'],['nth:#a4Page .a4-sub|4','5. 적용 기준 · 유의사항']]},
